@@ -1,0 +1,30 @@
+<main class="page-shell">
+  <section class="chat-panel">
+    <form class="prompt-form" (ngSubmit)="askGemini()">
+      <label for="prompt">Prompt</label>
+      <textarea
+        id="prompt"
+        name="prompt"
+        rows="6"
+        placeholder="Type your question here..."
+        [ngModel]="prompt()"
+        (ngModelChange)="prompt.set($event)"
+      ></textarea>
+
+      <button type="submit" [disabled]="isLoading() || !prompt().trim()">
+        {{ isLoading() ? 'Thinking...' : 'Submit' }}
+      </button>
+    </form>
+
+    @if (error()) {
+      <div class="message error" role="alert">{{ error() }}</div>
+    }
+
+    @if (response()) {
+      <section class="response" aria-label="Gemini response">
+        <h2>Response</h2>
+        <p>{{ response() }}</p>
+      </section>
+    }
+  </section>
+</main>

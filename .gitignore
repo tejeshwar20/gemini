@@ -1,0 +1,25 @@
+# Spring Boot
+gemini/target/
+gemini/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+
+# Angular
+gemini-ui/node_modules/
+gemini-ui/dist/
+gemini-ui/.angular/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.suo
+*.user
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets - never commit
+application-local.properties
